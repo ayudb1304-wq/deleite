@@ -1,26 +1,523 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
+
+/* =============================================
+   Deleite Infinity — Tailwind v4 Theme Tokens
+   ============================================= */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* ---- Colors ---- */
+  --color-primary: #09637E;
+  --color-secondary: #088395;
+  --color-accent: #7AB2B2;
+  --color-surface: #EBF4F6;
+  --color-white: #FFFFFF;
+  --color-text-primary: #0A2A33;
+  --color-text-secondary: #3D6B7A;
+  --color-text-inverse: #EBF4F6;
+  --color-overlay: rgba(9, 99, 126, 0.72);
+  --color-glass: rgba(235, 244, 246, 0.12);
+  --color-glass-border: rgba(122, 178, 178, 0.18);
+
+  /* ---- Font Families ---- */
+  --font-display: var(--font-playfair-display), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-inter), -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "Courier New", monospace;
+  --font-decorative: var(--font-great-vibes), cursive;
+
+  /* ---- Spacing (4px grid) ---- */
+  --spacing-space-1: 4px;
+  --spacing-space-2: 8px;
+  --spacing-space-3: 12px;
+  --spacing-space-4: 16px;
+  --spacing-space-5: 20px;
+  --spacing-space-6: 24px;
+  --spacing-space-8: 32px;
+  --spacing-space-10: 40px;
+  --spacing-space-12: 48px;
+  --spacing-space-16: 64px;
+  --spacing-space-20: 80px;
+  --spacing-space-24: 96px;
+  --spacing-space-32: 128px;
+  --spacing-space-40: 160px;
+
+  /* ---- Border Radius ---- */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  /* ---- Shadows ---- */
+  --shadow-sm: 0 1px 3px rgba(9, 99, 126, 0.06);
+  --shadow-md: 0 4px 16px rgba(9, 99, 126, 0.08);
+  --shadow-lg: 0 12px 40px rgba(9, 99, 126, 0.12);
+  --shadow-xl: 0 20px 60px rgba(9, 99, 126, 0.16);
+  --shadow-glow: 0 0 40px rgba(8, 131, 149, 0.25);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* =============================================
+   CSS Custom Properties (for var() references)
+   ============================================= */
+
+:root {
+  /* Colors */
+  --color-primary: #09637E;
+  --color-secondary: #088395;
+  --color-accent: #7AB2B2;
+  --color-surface: #EBF4F6;
+  --color-white: #FFFFFF;
+  --color-text-primary: #0A2A33;
+  --color-text-secondary: #3D6B7A;
+  --color-text-inverse: #EBF4F6;
+  --color-overlay: rgba(9, 99, 126, 0.72);
+  --color-glass: rgba(235, 244, 246, 0.12);
+  --color-glass-border: rgba(122, 178, 178, 0.18);
+
+  /* Font Families (resolved via next/font CSS vars on <body>) */
+  --font-display: var(--font-playfair-display), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-inter), -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "Courier New", monospace;
+  --font-decorative: var(--font-great-vibes), cursive;
+
+  /* Spacing (4px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --space-40: 160px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(9, 99, 126, 0.06);
+  --shadow-md: 0 4px 16px rgba(9, 99, 126, 0.08);
+  --shadow-lg: 0 12px 40px rgba(9, 99, 126, 0.12);
+  --shadow-xl: 0 20px 60px rgba(9, 99, 126, 0.16);
+  --shadow-glow: 0 0 40px rgba(8, 131, 149, 0.25);
+
+  /* Z-Index Layers */
+  --z-base: 0;
+  --z-cards: 10;
+  --z-sticky: 100;
+  --z-navbar: 1000;
+  --z-overlay: 1100;
+  --z-modal: 1200;
+}
+
+/* =============================================
+   Typography Utility Classes (fluid clamp())
+   ============================================= */
+
+@layer utilities {
+  .text-hero {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw + 1rem, 4.5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .text-h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3vw + 0.75rem, 3rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+
+  .text-h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2vw + 0.5rem, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .text-label {
+    font-family: var(--font-body);
+    font-size: clamp(0.75rem, 0.8125rem, 0.8125rem);
+    font-weight: 500;
+    line-height: 1.0;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .text-body {
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 0.5vw + 0.875rem, 1.125rem);
+    font-weight: 300;
+    line-height: 1.75;
+    letter-spacing: 0.005em;
+  }
+
+  .text-body-bold {
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 0.5vw + 0.875rem, 1.125rem);
+    font-weight: 500;
+    line-height: 1.75;
+    letter-spacing: 0.005em;
+  }
+
+  .text-small {
+    font-family: var(--font-body);
+    font-size: clamp(0.8125rem, 0.875rem, 0.875rem);
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+  }
+
+  .text-price {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 2vw + 1rem, 2.25rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  /* ---- Container (max-width 1440px, responsive padding) ---- */
+
+  .container-grid {
+    width: 100%;
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  @media (min-width: 768px) {
+    .container-grid {
+      padding-left: 40px;
+      padding-right: 40px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-grid {
+      padding-left: 64px;
+      padding-right: 64px;
+    }
+  }
+  @media (min-width: 1440px) {
+    .container-grid {
+      padding-left: 80px;
+      padding-right: 80px;
+    }
+  }
+
+  /* ---- Responsive Grid (4 / 8 / 12 columns) ---- */
+
+  .grid-layout {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 16px;
+  }
+  @media (min-width: 768px) {
+    .grid-layout {
+      grid-template-columns: repeat(8, 1fr);
+      column-gap: 24px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .grid-layout {
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: 24px;
+    }
+  }
+  @media (min-width: 1440px) {
+    .grid-layout {
+      column-gap: 32px;
+    }
+  }
+
+  /* ---- Section Vertical Rhythm ---- */
+
+  .section-spacing {
+    padding-top: var(--space-20);
+    padding-bottom: var(--space-20);
+  }
+  @media (min-width: 768px) {
+    .section-spacing {
+      padding-top: var(--space-24);
+      padding-bottom: var(--space-24);
+    }
+  }
+  @media (min-width: 1024px) {
+    .section-spacing {
+      padding-top: var(--space-32);
+      padding-bottom: var(--space-32);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* =============================================
+   Base Styles
+   ============================================= */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-text-primary);
+  }
+
+  section[id] {
+    scroll-margin-top: 72px;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* =============================================
+   Keyframe Animations
+   ============================================= */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =============================================
+   Component Styles
+   ============================================= */
+
+.navbar-cta {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-full);
+  padding: 8px 24px;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+.navbar-cta:hover {
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+}
+.navbar-cta--mobile {
+  padding: 12px 32px;
+}
+
+.hero-cta {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--color-white);
+  border-bottom: 1px solid var(--color-white);
+  padding-bottom: 6px;
+  transition: border-color 0.3s ease;
+}
+.hero-cta:hover {
+  border-bottom-color: var(--color-accent);
+}
+
+.hero-title-line {
+  display: block;
+  font-family: var(--font-body);
+  font-size: clamp(2.2rem, 5vw, 4.5rem);
+  font-weight: 300;
+  font-style: normal;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+
+.hero-initial {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.4em;
+  text-transform: none;
+  line-height: 0.8;
+  position: relative;
+  top: 0.04em;
+}
+
+.hero-line-1 {
+  padding-left: 0;
+}
+
+.hero-line-2 {
+  padding-left: 12%;
+}
+
+.hero-line-3 {
+  padding-left: 3%;
+}
+
+@media (max-width: 767px) {
+  .hero-title-line {
+    font-size: clamp(1.8rem, 10vw, 3rem);
+  }
+  .hero-line-2 {
+    padding-left: 8%;
+  }
+  .hero-line-3 {
+    padding-left: 2%;
+  }
+}
+
+.solution-cta {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--color-white);
+  border-bottom: 1px solid var(--color-white);
+  padding-bottom: 8px;
+  transition: border-color 0.3s ease;
+}
+.solution-cta:hover {
+  border-bottom-color: var(--color-accent);
+}
+
+.solution-card {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.solution-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.solution-card .solution-icon {
+  transition: transform 0.35s ease;
+}
+.solution-card:hover .solution-icon {
+  transform: scale(1.05);
+}
+
+.pricing-card {
+  position: relative;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.pricing-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-xl);
+}
+
+.pricing-badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-secondary);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 6px 20px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.pricing-btn {
+  width: 100%;
+  height: 52px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.pricing-btn--outlined {
+  background: transparent;
+  border: 1.5px solid var(--color-secondary);
+  color: var(--color-secondary);
+}
+.pricing-btn--outlined:hover {
+  background: var(--color-secondary);
+  color: var(--color-white);
+}
+.pricing-btn--filled {
+  background: var(--color-secondary);
+  border: 1.5px solid var(--color-secondary);
+  color: var(--color-white);
+}
+.pricing-btn--filled:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.footer-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 var(--space-10);
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+}
+.footer-cta-btn:hover {
+  background: var(--color-accent);
+  box-shadow: var(--shadow-glow);
+}
+
+.contact-item {
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+  text-decoration: none;
+}
+.contact-item:hover {
+  opacity: 1;
+}
+
+.social-icon {
+  color: var(--color-accent);
+  transition: color 0.2s ease;
+}
+.social-icon:hover {
+  color: var(--color-white);
+}
+
+/* =============================================
+   Component Overrides
+   ============================================= */
+
+.testimonial-container .name {
+  font-family: var(--font-display);
 }
